@@ -1,8 +1,4 @@
-{ pkgs, lib, ... }:
-
-let
-  isWSL = builtins.pathExists "/proc/sys/fs/binfmt_misc/WSLInterop";
-in
+{ pkgs, lib, headless ? false, ... }:
 {
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
@@ -46,7 +42,6 @@ in
     pkgs.devenv
 
     pkgs.opencode
-    pkgs.opencode-desktop
 
     pkgs.bun
 
@@ -180,9 +175,10 @@ in
     pkgs.uv
 
   ]
-  ++ lib.optionals (!isWSL) [
-    # pkgs.wechat
-    # pkgs.zoom-us
+  ++ lib.optionals (!headless) [
+    pkgs.opencode-desktop
+    pkgs.wechat
+    pkgs.zoom-us
   ];
 
   # Home Manager is pretty good at managing dotfiles. The primary way to manage
@@ -380,7 +376,7 @@ in
   };
 
   programs.kitty = {
-    enable = true;
+    enable = !headless;
     enableGitIntegration = true;
     font = {
       package = pkgs.nerd-fonts.iosevka;
@@ -504,7 +500,7 @@ in
   };
 
   programs.texlive = {
-    enable = (!isWSL);
+    enable = !headless;
     extraPackages = tpkgs: {
       inherit (tpkgs)
         algorithms

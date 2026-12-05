@@ -25,19 +25,22 @@
         config.allowUnfree = true;
         overlays = [ nixgl.overlay ];
       };
+
+      mkHome = { headless ? false }:
+        home-manager.lib.homeManagerConfiguration {
+          inherit pkgs;
+          modules = [ ./home.nix ];
+          extraSpecialArgs = {
+            inherit nixgl headless;
+          };
+        };
     in
     {
-      homeConfigurations."hxia" = home-manager.lib.homeManagerConfiguration {
-        inherit pkgs;
+      homeConfigurations = {
+        hxia = mkHome { };
 
-        # Specify your home configuration modules here, for example,
-        # the path to your home.nix.
-        modules = [ ./home.nix ];
-
-        # Optionally use extraSpecialArgs
-        # to pass through arguments to home.nix
-        extraSpecialArgs = {
-          inherit nixgl;
+        hxia-headless = mkHome {
+          headless = true;
         };
       };
     };
