@@ -16,19 +16,23 @@ augroup("YankHighlight", { clear = true })
 autocmd("TextYankPost", {
 	group = "YankHighlight",
 	callback = function()
-		vim.highlight.on_yank({ higroup = "IncSearch", timeout = "1000" })
+		vim.hl.on_yank({ higroup = "IncSearch", timeout = 1000 })
 	end,
 })
 
 -- Remove whitespace on save
+augroup("TrimWhitespace", { clear = true })
 autocmd("BufWritePre", {
-	pattern = "",
+	group = "TrimWhitespace",
+	pattern = "*",
 	command = ":%s/\\s\\+$//e",
 })
 
 -- Don't auto commenting new lines
+augroup("FormatOptions", { clear = true })
 autocmd("BufEnter", {
-	pattern = "",
+	group = "FormatOptions",
+	pattern = "*",
 	command = "set fo-=c fo-=r fo-=o",
 })
 
@@ -51,27 +55,24 @@ autocmd("Filetype", {
 	command = "setlocal shiftwidth=2 tabstop=2",
 })
 
--- Terminal settings:
----------------------
-
--- Open a Terminal on the right tab
-autocmd("CmdlineEnter", {
-	command = "command! Term :botright vsplit term://$SHELL",
-})
-
--- Close terminal buffer on process exit
-autocmd("BufLeave", {
-	pattern = "term://*",
-	command = "stopinsert",
-})
-
--- Format on save with builtin LSP
-vim.cmd([[autocmd BufWritePre * lua vim.lsp.buf.format()]])
-
--- Automatically open help in vertical split
-vim.api.nvim_create_autocmd("FileType", {
+-- Open help in a vertical split
+augroup("HelpWindow", { clear = true })
+autocmd("FileType", {
+	group = "HelpWindow",
 	pattern = { "help", "man" },
 	command = "wincmd L",
 })
 
--- set relative linenumbers in normal mode only
+-- Terminal settings:
+---------------------
+
+-- Open a terminal on the right tab
+vim.api.nvim_create_user_command("Term", "botright vsplit term://$SHELL", {})
+
+-- Close terminal buffer on process exit
+augroup("Terminal", { clear = true })
+autocmd("BufLeave", {
+	group = "Terminal",
+	pattern = "term://*",
+	command = "stopinsert",
+})

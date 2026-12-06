@@ -159,6 +159,15 @@
     pkgs.prettier
     pkgs.prettierd
 
+    # tools for neovim (used to be installed by mason.nvim)
+    pkgs.lua-language-server
+    pkgs.stylua
+    pkgs.shellcheck
+    pkgs.black
+    pkgs.isort
+    pkgs.tree-sitter
+    pkgs.python3Packages.debugpy
+
     pkgs.astyle
     pkgs.sql-formatter
     pkgs.ispell
@@ -517,7 +526,7 @@
     defaultFonts.monospace = [ "Iosevka Nerd Font 12" ];
   };
 
-  dconf.settings = {
+  dconf.settings = lib.mkIf (!headless) {
     "org/gnome/desktop/interface" = {
       monospace-font-name = "Iosevka Nerd Font 12";
       cursor-size = 12;

@@ -1,5 +1,10 @@
 -- Neovim init file
 
+-- Must be set before anything else: lazy.nvim resolves <leader> in keymaps
+-- while it starts up, so a leader set later is silently ignored.
+vim.g.mapleader = ","
+vim.g.maplocalleader = ","
+
 if vim.g.vscode then
 	-- VSCode extension
 	require("vsc/lazy")
@@ -7,22 +12,9 @@ if vim.g.vscode then
 	require("vsc/keymaps")
 else
 	-- ordinary Neovim
-	require("core/lazy")
+	require("core/options")
 	require("core/autocmd")
 	require("core/keymaps")
-	require("core/colours")
-	require("core/options")
-	require("lsp-dap/mason")
-	-- require("lsp-dap/nvim-jdtls")
-	require("plugins/conform")
-	require("lsp-dap/neodev")
+	require("core/lazy") -- also loads every spec in lua/plugins/
 	require("lsp-dap/lspconfig")
-	require("lsp-dap/dapconfig")
-	require("plugins/vimtex")
-	require("plugins/workspaces")
-	-- require("plugins/nvim-tree")
-	require("plugins/telescope")
-	require("plugins/indent-blankline")
-	require("plugins/nvim-cmp")
-	require("plugins/nvim-treesitter")
 end
