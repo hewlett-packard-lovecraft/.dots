@@ -37,7 +37,7 @@
     in
     {
       homeConfigurations = {
-        hxia = mkHome { };
+        hxia = mkHome { headless = true; };
 
         hxia-headless = mkHome {
           headless = true;
