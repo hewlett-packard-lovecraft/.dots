@@ -1,4 +1,9 @@
-{ pkgs, lib, headless ? false, ... }:
+{
+  pkgs,
+  lib,
+  headless ? false,
+  ...
+}:
 {
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
@@ -435,10 +440,10 @@
     ];
     extraConfig = ''
       ### https://www.reddit.com/r/tmux/comments/mesrci/tmux_2_doesnt_seem_to_use_256_colors/
-      set -g default-terminal "xterm-256color" 
+      set -g default-terminal "xterm-256color"
       set -ga terminal-overrides ',*256col*:Tc' # extra emacs 24bit colours
       set -ga terminal-overrides '*:Ss=\E[%p1%d q:Se=\E[ q'
-      set-environment -g COLORTERM "truecoloret 
+      set-environment -g COLORTERM "truecolor"
 
       ### vterm
       # Enable passthrough of OSC 52 escape sequences

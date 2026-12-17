@@ -20,13 +20,18 @@
       ...
     }:
     let
-      pkgs = import nixpkgs {
-        system = "x86_64-linux";
-        config.allowUnfree = true;
-        overlays = [ nixgl.overlay ];
-      };
-
-      mkHome = { headless ? false }:
+      mkHome =
+        {
+          headless ? false,
+          system ? "x86_64-linux",
+        }:
+        let
+          pkgs = import nixpkgs {
+            inherit system;
+            config.allowUnfree = true;
+            overlays = [ nixgl.overlay ];
+          };
+        in
         home-manager.lib.homeManagerConfiguration {
           inherit pkgs;
           modules = [ ./home.nix ];
@@ -40,6 +45,13 @@
         hxia = mkHome { headless = true; };
 
         hxia-headless = mkHome {
+          headless = true;
+        };
+
+        # OrangePi 5 (aarch64). A bare `home-manager switch --flake .` picks
+        # this up by hostname here, so it never falls through to the x86_64 one.
+        "hxia@orangepi5" = mkHome {
+          system = "aarch64-linux";
           headless = true;
         };
       };
