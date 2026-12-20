@@ -14,6 +14,8 @@ let
     tem = "emacs -nw";
     e = "emacsclient -c";
     te = "emacsclient -t";
+    ssh-beelinkpc = "ssh -p 2222 hxia@100.116.230.92";
+    mosh-beelinkpc = "LC_ALL=en_CA.UTF-8 mosh --ssh=\"ssh -p 2222\" -p 60001:60003 hxia@100.116.230.92";
   };
 in
 {
