@@ -4,6 +4,18 @@
   headless ? false,
   ...
 }:
+let
+  shellAliases = {
+    ll = "ls -l";
+    la = "ls -la";
+    hupdate = "home-manager switch";
+    nupdate = "sudo nixos-rebuild switch";
+    em = "emacs";
+    tem = "emacs -nw";
+    e = "emacsclient -c";
+    te = "emacsclient -t";
+  };
+in
 {
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
@@ -31,6 +43,11 @@
   # The home.packages option allows you to install Nix packages into your
   # environment.
   home.packages = [
+    pkgs.beets
+    pkgs.chromaprint
+    pkgs.flac
+    pkgs.picard
+
     pkgs.amdgpu_top
 
     pkgs.woeusb-ng
@@ -97,6 +114,7 @@
     pkgs.neovim
     pkgs.nixfmt
     pkgs.fzf
+    pkgs.blesh
     pkgs.tmux
     pkgs.tmuxp
     pkgs.texlab
@@ -227,7 +245,6 @@
   #  /etc/profiles/per-user/hxia/etc/profile.d/hm-session-vars.sh
   #
   home.sessionVariables = {
-    EDITOR = "vim";
     GDK_BACKEND = "wayland";
     # GDK_SCALE="2";
     # QT_SCALE_FACTOR = "2";
@@ -260,10 +277,32 @@
       email = "hx2314@nyu.edu";
     };
   };
+  programs.bash = {
+    enable = true;
+    package = null;
+    enableCompletion = true;
+    bashrcExtra = ''
+      [[ $- == *i* ]] && source -- ${pkgs.blesh}/share/blesh/ble.sh --attach=none
+    '';
+    initExtra = lib.mkMerge [
+      (lib.mkAfter ''
+        if [[ ''${BLE_VERSION-} ]]; then
+          _ble_contrib_fzf_base=${pkgs.fzf}/share/fzf
+          ble-import -d integration/fzf-completion
+          ble-import -d integration/fzf-key-bindings
+          ble-import -d integration/fzf-menu
+        fi
+      '')
+      (lib.mkOrder 1500 ''
+        [[ ! ''${BLE_VERSION-} ]] || ble-attach
+      '')
+    ];
+    inherit shellAliases;
+  };
   programs.fzf = {
     enable = true;
     enableZshIntegration = true;
-    enableBashIntegration = true;
+    enableBashIntegration = false;
     tmux = {
       enableShellIntegration = true;
     };
@@ -377,16 +416,7 @@
       ];
       theme = "dieter";
     };
-    shellAliases = {
-      ll = "ls -l";
-      la = "ls -la";
-      hupdate = "home-manager switch";
-      nupdate = "sudo nixos-rebuild switch";
-      em = "emacs";
-      tem = "emacs -nw";
-      e = "emacsclient -c";
-      te = "emacsclient -t";
-    };
+    inherit shellAliases;
   };
 
   programs.kitty = {
@@ -552,7 +582,7 @@
   services.emacs = {
     enable = true;
     socketActivation.enable = true;
-    # defaultEditor = true;
+    defaultEditor = true;
     package = pkgs.emacs; # replace with emacs-gtk, or a version provided by the community overlay if desired.
   };
 }
