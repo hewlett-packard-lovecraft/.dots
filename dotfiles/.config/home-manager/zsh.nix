@@ -113,7 +113,8 @@
         "fzf"
         "ssh-agent"
       ];
-      theme = "dieter";
+      # Armbian's default Oh My Zsh theme.
+      theme = "mrtazz";
     };
   };
 }

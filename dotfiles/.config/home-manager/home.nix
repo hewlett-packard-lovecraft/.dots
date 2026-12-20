@@ -285,6 +285,10 @@
       [[ $- == *i* ]] && source -- ${pkgs.blesh}/share/blesh/ble.sh --attach=none
     '';
     initExtra = lib.mkMerge [
+      (lib.mkBefore ''
+        # Armbian-style prompt: green user@host and blue working directory.
+        PS1='\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
+      '')
       (lib.mkAfter ''
         if [[ ''${BLE_VERSION-} ]]; then
           _ble_contrib_fzf_base=${pkgs.fzf}/share/fzf
