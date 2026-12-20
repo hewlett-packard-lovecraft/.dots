@@ -23,6 +23,7 @@
       mkHome =
         {
           headless ? false,
+          enableZsh ? false,
           system ? "x86_64-linux",
         }:
         let
@@ -34,7 +35,7 @@
         in
         home-manager.lib.homeManagerConfiguration {
           inherit pkgs;
-          modules = [ ./home.nix ];
+          modules = [ ./home.nix ] ++ nixpkgs.lib.optional enableZsh ./zsh.nix;
           extraSpecialArgs = {
             inherit nixgl headless;
           };
@@ -43,6 +44,12 @@
     {
       homeConfigurations = {
         hxia = mkHome { headless = true; };
+
+        # WSL is the only host where Home Manager should install and configure Zsh.
+        "hxia@hxia-lenovo-legion" = mkHome {
+          headless = true;
+          enableZsh = true;
+        };
 
         hxia-headless = mkHome {
           headless = true;
