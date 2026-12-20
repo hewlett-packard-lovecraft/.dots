@@ -254,6 +254,11 @@ in
     PATH = "$HOME/.nix-profile/bin:$PATH";
   };
 
+  systemd.user.sessionVariables = {
+    GSK_RENDERER = "gl";
+    MOZ_ENABLE_WAYLAND = "1";
+  };
+
   home.sessionPath = [
     "$HOME/.kimi-code/bin"
   ];
@@ -419,6 +424,11 @@ in
       theme = "dieter";
     };
     inherit shellAliases;
+  };
+
+  programs.foot = {
+    enable = !headless;
+    settings.main.font = "monospace:size=12";
   };
 
   programs.kitty = {
