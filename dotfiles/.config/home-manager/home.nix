@@ -44,6 +44,8 @@
   # The home.packages option allows you to install Nix packages into your
   # environment.
   home.packages = [
+    pkgs.mosh
+
     pkgs.beets
     pkgs.chromaprint
     pkgs.flac
@@ -483,6 +485,5 @@
     enable = true;
     socketActivation.enable = true;
     defaultEditor = true;
-    package = pkgs.emacs; # replace with emacs-gtk, or a version provided by the community overlay if desired.
   };
 }
