@@ -67,6 +67,7 @@
     pkgs.devenv
 
     pkgs.opencode
+    pkgs.deepseek-harness
 
     pkgs.bun
 
