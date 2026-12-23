@@ -257,6 +257,7 @@
 
   home.sessionPath = [
     "$HOME/.kimi-code/bin"
+    "$HOME/.local/bin"
   ];
 
   home.extraOutputsToInstall = [ "dev" ];
@@ -289,6 +290,8 @@
     '';
     initExtra = lib.mkMerge [
       (lib.mkBefore ''
+        export PATH="$HOME/.local/bin:$PATH"
+
         # Armbian-style prompt: green user@host and blue working directory.
         PS1='\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[00m\]\$ '
       '')
