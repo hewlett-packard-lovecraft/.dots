@@ -1,0 +1,2 @@
+# Keep Nix files LF-only, even when edited/saved on Windows.
+*.nix text eol=lf

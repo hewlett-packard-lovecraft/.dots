@@ -50,6 +50,8 @@
       homeConfigurations = {
         hxia = mkHome { headless = true; };
 
+        "hxia@starlite5" = mkHome { headless = false; };
+
         # WSL is the only host where Home Manager should install and configure Zsh.
         "hxia@hxia-lenovo-legion" = mkHome {
           headless = true;
