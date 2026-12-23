@@ -139,6 +139,7 @@
     pkgs.pandoc
     pkgs.deno
     pkgs.typescript
+    pkgs.nodejs
 
     # pyenv
     # pkgs.python3 #
