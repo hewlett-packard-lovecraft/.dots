@@ -246,7 +246,7 @@
     # GDK_SCALE="2";
     # QT_SCALE_FACTOR = "2";
     WINEWAYLAND_ALLOW_HIDPI = "1";
-    PATH = "$HOME/.nix-profile/bin:$PATH";
+    PATH = "$HOME/.nix-profile/bin:$PATH:/mnt/c/WINDOWS:/mnt/c/WINDOWS/System32:/mnt/c/Users/Haoming Xia/AppData/Local/Programs/Microsoft VS Code/bin";
   };
 
   systemd.user.sessionVariables = {
@@ -476,8 +476,12 @@
     extraPackages =
       epkgs: with epkgs; [
         jinx
-        # pdf-tools
+        pdf-tools
         ghostel
+        zmq
+        eglot-booster
+        treesit-grammars.with-all-grammars
+        tramp-rpc
       ];
   };
 

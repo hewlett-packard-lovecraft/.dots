@@ -4,6 +4,7 @@
   inputs = {
     # Specify the source of Home Manager and Nixpkgs.
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    emacs-tramp-rpc.url = "github:ArthurHeymans/emacs-tramp-rpc";
     # nixGL as flake input
     nixgl.url = "github:nix-community/nixGL";
     home-manager = {
@@ -14,6 +15,7 @@
 
   outputs =
     {
+      emacs-tramp-rpc,
       nixgl,
       nixpkgs,
       home-manager,
@@ -30,7 +32,10 @@
           pkgs = import nixpkgs {
             inherit system;
             config.allowUnfree = true;
-            overlays = [ nixgl.overlay ];
+            overlays = [
+              nixgl.overlay
+              emacs-tramp-rpc.overlays.default
+            ];
           };
         in
         home-manager.lib.homeManagerConfiguration {
